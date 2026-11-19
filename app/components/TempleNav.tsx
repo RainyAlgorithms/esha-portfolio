@@ -7,9 +7,9 @@ import styles from "./templeNav.module.css";
 const sections = [
   { label: "Home", href: "/" },
   { label: "Experience", href: "/play" },
-  { label: "Skills", href: "/portfolio#skills" },
-  { label: "Projects", href: "/portfolio#projects" },
-  { label: "Hackathons", href: "/portfolio#hackathons" },
+  { label: "Skills", href: "/play/ice" },
+  { label: "Projects", href: "/play/crystal" },
+  { label: "Hackathons", href: "/play/light" },
   { label: "Contact", href: "/portfolio#contact" },
 ];
 
@@ -25,7 +25,7 @@ export default function TempleNav() {
         </Link>
         <nav className={styles.links} aria-label="Portfolio sections">
           {sections.map(({ label, href }) => {
-            const current = href === "/" ? pathname === "/" : href === "/play" ? pathname === "/play" : false;
+            const current = href === "/" ? pathname === "/" : href === "/play" ? pathname === "/play" : href === "/play/ice" ? pathname === "/play/ice" : href === "/play/crystal" ? pathname === "/play/crystal" : href === "/play/light" ? pathname === "/play/light" : false;
             return (
               <Link
                 href={href}

@@ -6,8 +6,8 @@ import styles from "./home.module.css";
 
 const chapters = [
   { number: "01", name: "Experience", temple: "Forest Temple", href: "/play", tone: "forest" },
-  { number: "02", name: "Skills", temple: "Ice Temple", href: "/portfolio#skills", tone: "ice" },
-  { number: "03", name: "Projects", temple: "Crystal Temple", href: "/portfolio#projects", tone: "crystal" },
+  { number: "02", name: "Skills", temple: "Ice Temple", href: "/play/ice", tone: "ice" },
+  { number: "03", name: "Projects", temple: "Crystal Temple", href: "/play/crystal", tone: "crystal" },
   { number: "04", name: "Hackathons", temple: "Light Temple", href: "/portfolio#hackathons", tone: "light" },
 ];
 
