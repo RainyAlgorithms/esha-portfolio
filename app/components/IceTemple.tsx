@@ -383,7 +383,9 @@ export default function IceTemple() {
             gemsChanged = true;
           }
         }
-        if (gemsChanged) setCollected([...collectedRef.current]);
+        if (gemsChanged) {
+          setCollected(Array.from(collectedRef.current));
+        }
         let sparklesActive = false;
         for (const id of Object.keys(sparkleTimers.current)) {
           sparkleTimers.current[id]--;
