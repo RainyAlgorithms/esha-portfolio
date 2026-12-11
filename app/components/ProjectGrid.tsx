@@ -15,8 +15,24 @@ export default function ProjectGrid() {
 
   useEffect(() => {
     fetch("/api/projects")
-      .then((res) => res.json())
-      .then((data) => setProjects(data));
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Projects API failed: ${res.status}`);
+        }
+
+        const data = await res.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("Expected an array of projects");
+        }
+
+        return data;
+      })
+      .then((data) => setProjects(data))
+      .catch((error) => {
+        console.error("Failed to load projects:", error);
+        setProjects([]);
+      });
   }, []);
 
   return (

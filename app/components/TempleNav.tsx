@@ -20,7 +20,7 @@ export default function TempleNav() {
   return (
     <header className={styles.header}>
       <div className={styles.inner}>
-        <Link href="/" className={styles.brand} aria-label="Esha's Adventure — Home">
+        <Link href="/" className={styles.brand} aria-label="Esha's Adventure - Home">
           <span aria-hidden="true" className={styles.symbol}>✦</span> ESHA&apos;S ADVENTURE
         </Link>
         <nav className={styles.links} aria-label="Portfolio sections">

@@ -16,8 +16,24 @@ export default function ForestTimeline() {
 
   useEffect(() => {
     fetch("/api/experience")
-      .then((res) => res.json())
-      .then((data) => setData(data));
+      .then(async (res) => {
+        if (!res.ok) {
+          throw new Error(`Experience API failed: ${res.status}`);
+        }
+
+        const data = await res.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("Expected an array of experiences");
+        }
+
+        return data;
+      })
+      .then((data) => setData(data))
+      .catch((error) => {
+        console.error("Failed to load experiences:", error);
+        setData([]);
+      });
   }, []);
 
   return (
@@ -61,9 +77,11 @@ export default function ForestTimeline() {
                   {item.start_date}
                 </time>
                 <ul className="mb-4 text-base font-medium text-gray-400 list-disc pl-5 space-y-2">
-                  {item.description.map((point, i) => (
-                    <li key={i}>{point}</li>
-                  ))}
+                  {(Array.isArray(item.description) ? item.description : []).map(
+                    (point, i) => (
+                      <li key={i}>{point}</li>
+                    )
+                  )}
                 </ul>
               </div>
 

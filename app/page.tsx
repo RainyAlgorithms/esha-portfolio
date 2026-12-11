@@ -35,7 +35,7 @@ export default function Home() {
         <div className={styles.heroCopy}>
           <div className={styles.eyebrow}><span className={styles.eyebrowDot}/> A LITTLE WORLD I BUILT</div>
           <h1 id="hero-title" className={styles.heading}>Hey! I&apos;m <span className={styles.typed}><Typewriter /></span></h1>
-          <p className={styles.intro}>Software engineering, machine learning, and a little childhood nostalgia. Welcome to my corner of the internet — where building things is an adventure.</p>
+          <p className={styles.intro}>Software engineering, machine learning, and a little childhood nostalgia. Welcome to my corner of the internet - where building things is an adventure.</p>
           <p className={styles.detail}>Currently automating ML pipelines at <strong>Airbus</strong>. I love building intelligent, thoughtful experiences for real people.</p>
           <div className={styles.actions}>
             <Link href="/play" className={styles.primary}>Enter the Adventure <span aria-hidden="true">→</span></Link>
@@ -87,7 +87,7 @@ export default function Home() {
         </div>
         <div className={styles.bottomLinks}>
           <Link href="/portfolio#contact">Say hello <span aria-hidden="true">↗</span></Link>
-          <span>Beyond Code — a separate space for life outside tech — is coming later.</span>
+          <span>Beyond Code - a separate space for life outside tech - is coming later.</span>
         </div>
       </section>
       <footer className={styles.footer}><span>Made with curiosity & a little nostalgia.</span><span>© 2026 Esha Pakalapati</span></footer>
